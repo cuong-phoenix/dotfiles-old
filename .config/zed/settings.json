@@ -7,237 +7,265 @@
 // custom settings, run `zed: open default settings` from the
 // command palette
 {
+  "cli_default_open_behavior": "new_window",
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "left",
+  },
   "telemetry": {
     "diagnostics": false,
-    "metrics": false
+    "metrics": false,
   },
-  "disable_ai": true,
-  "restore_on_startup": "last_session",
+  "restore_on_startup": "last_session", // To make reload works as expected...
+  "search": {
+    "search_on_type": false,
+  },
   //-------------------------------- 🎨 UI --------------------------------
-  "ui_font_size": 16,
-  "theme": {
-    "mode": "system",
-    "light": "One Dark Pro",
-    "dark": "One Dark Pro"
-  },
-  "experimental.theme_overrides": {
-    "search.match_background": "#d19a6620"
+  "theme": "One Dark Pro",
+  "theme_overrides": {
+    "One Dark Pro": {
+      "search.match_background": "#d19a6620",
+    },
   },
   "icon_theme": "Material Icon Theme",
   "project_panel": {
-    "auto_fold_dirs": false
+    "dock": "left",
+    "auto_fold_dirs": false,
   },
   "tabs": {
     "file_icons": true,
     "git_status": true,
-    "show_diagnostics": "all"
+    "show_diagnostics": "all",
   },
-  "buffer_font_size": null,
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "preferred_line_length": 120,
+  "wrap_guides": [120],
+  "soft_wrap": "editor_width",
   "indent_guides": {
     "enabled": true,
     "coloring": "indent_aware",
-    "active_line_width": 2
+    "active_line_width": 2,
   },
-  "wrap_guides": [120],
+  "document_folding_ranges": "on",
   //-------------------------------- 🤖 AI --------------------------------
-  // Disable everything: https://github.com/zed-industries/zed/discussions/16750#discussioncomment-13518876
-  "features": {
-    "edit_prediction_provider": "none"
+  // "disable_ai": true,
+  "edit_predictions": {
+    "allow_data_collection": "no",
+    "provider": "none",
+    "button": false,
   },
-  "agent": {
-    "enabled": false
-  },
+  "show_edit_predictions": false,
   "language_models": {
-    "anthropic": { "api_url": "" },
-    "google": { "api_url": "" },
-    "ollama": { "api_url": "" },
-    "openai": { "api_url": "" },
-    "open_router": { "api_url": "" },
-    "lmstudio": { "api_url": "" },
-    "deepseek": { "api_url": "" },
-    "mistral": { "api_url": "" }
+    "anthropic": {
+      "api_url": "",
+    },
+    "google": {
+      "api_url": "",
+    },
+    "ollama": {
+      "api_url": "",
+    },
+    "openai": {
+      "api_url": "",
+    },
+    "open_router": {
+      "api_url": "",
+    },
+    "lmstudio": {
+      "api_url": "",
+    },
+    "deepseek": {
+      "api_url": "",
+    },
+    "mistral": {
+      "api_url": "",
+    },
+  },
+  "agent_ui_font_size": 18,
+  "agent_buffer_font_size": 14,
+  "agent": {
+    "use_modifier_to_send": true,
+    "dock": "right",
+    "flexible": false,
+    "default_width": 800,
+    "threads_sidebar": {
+      "default_width": 320.0,
+      "position": "right",
+    },
+    "expand_terminal_card": false,
+    "expand_edit_card": false,
+    "show_turn_stats": true,
+    "favorite_models": [],
+    "model_parameters": [],
+    "play_sound_when_agent_done": "when_hidden",
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "effort": "xhigh",
+        "mode": "auto",
+        "model": "opus",
+        "agent": "default",
+      },
+      "type": "registry",
+    },
   },
   //-------------------------------- 🚀 Vim --------------------------------
   "vim_mode": true,
   "vim": {
-    "use_system_clipboard": "on_yank"
+    "use_system_clipboard": "on_yank",
   },
-  "relative_line_numbers": true,
+  "relative_line_numbers": "enabled",
   //-------------------------------- 🌎️ Languages --------------------------------
   "file_types": {
-    "Ruby": ["rbi"]
+    "Ruby": ["rbi"],
   },
   "tab_size": 2,
-
+  "format_on_save": "on",
   "languages": {
     "Rust": {
       "tab_size": 4,
       "inlay_hints": {
-        "enabled": true
-      }
+        "enabled": true,
+      },
+    },
+    "Kotlin": {
+      "tab_size": 4,
+      "inlay_hints": {
+        "enabled": true,
+      },
     },
     "Ruby": {
-      "language_servers": ["ruby-lsp", "rubocop", "sorbet", "!solargraph", "!steep", "..."]
+      "language_servers": [
+        "ruby-lsp",
+        "rubocop",
+        "sorbet",
+        "!solargraph",
+        "!steep",
+        "!kanayago",
+        "!fuzzy-ruby-server",
+        "...",
+      ],
     },
     "JavaScript": {
-      // Use ESLint as the only formatter
-      "formatter": { "language_server": { "name": "" } },
+      "formatter": [], // Use ESLint as the only formatter
       "code_actions_on_format": {
-        "source.fixAll.eslint": true
-      }
+        "source.fixAll.eslint": true,
+      },
     },
     "TypeScript": {
-      // Use ESLint as the only formatter
-      "formatter": { "language_server": { "name": "" } },
+      "formatter": [], // Use ESLint as the only formatter
       "code_actions_on_format": {
-        "source.fixAll.eslint": true
-      }
+        "source.fixAll.eslint": true,
+      },
     },
     "Vue.js": {
-      // Use ESLint as the only formatter
-      "formatter": { "language_server": { "name": "" } },
+      "formatter": [], // Use ESLint as the only formatter
       "code_actions_on_format": {
-        "source.fixAll.eslint": true
+        "source.fixAll.eslint": true,
       },
-      "language_servers": [
-        // Hybrid Mode
-        "vtsls",
-        // Disable UnoCSS by default, need to explicitly enable per project
-        "!unocss-language-server",
-        "..."
-      ]
+    },
+    "Python": {
+      "tab_size": 4,
     },
     "SQL": {
       "formatter": {
         "external": {
           "command": "sql-formatter",
-          "arguments": ["--language", "postgresql", "--config", "/home/bimbal/Development/.sql-formatter.json"]
-        }
-      }
-    },
-
-    // ESLint for extra languages
-    "JSON": {
-      "code_actions_on_format": {
-        "source.fixAll.eslint": true
+          "arguments": ["--language", "postgresql", "--config", "~/Development/.sql-formatter.json"],
+        },
       },
-      "language_servers": ["eslint", "..."]
     },
-    "JSONC": {
-      "code_actions_on_format": {
-        "source.fixAll.eslint": true
-      },
-      "language_servers": ["eslint", "..."]
-    },
-    "CSS": {
-      "code_actions_on_format": {
-        "source.fixAll.eslint": true
-      },
-      "language_servers": ["eslint", "..."]
-    },
-    "YAML": {
-      "code_actions_on_format": {
-        "source.fixAll.eslint": true
-      },
-      "language_servers": ["eslint", "..."]
-    }
+    // ESLint for extra languages (should be added manually within each local project settings)
+    // "JSON": {
+    //   "formatter": [], // Use ESLint as the only formatter
+    //   "code_actions_on_format": {
+    //     "source.fixAll.eslint": true,
+    //   },
+    // },
+    // "JSONC": {
+    //   "formatter": [], // Use ESLint as the only formatter
+    //   "code_actions_on_format": {
+    //     "source.fixAll.eslint": true,
+    //   },
+    // },
+    // "CSS": {
+    //   "formatter": [], // Use ESLint as the only formatter
+    //   "code_actions_on_format": {
+    //     "source.fixAll.eslint": true,
+    //   },
+    // },
+    // "YAML": {
+    //   "formatter": [], // Use ESLint as the only formatter
+    //   "code_actions_on_format": {
+    //     "source.fixAll.eslint": true,
+    //   },
+    // },
   },
-
   "lsp": {
     // Rust
     "rust-analyzer": {
       "initialization_options": {
         "checkOnSave": true,
         "check": {
-          "command": "clippy"
+          "command": "clippy",
         },
         "inlayHints": {
           "maxLength": null,
           "lifetimeElisionHints": {
             "useParameterNames": true,
-            "enable": "skip_trivial"
+            "enable": "skip_trivial",
           },
           "closureReturnTypeHints": {
-            "enable": "always"
-          }
-        }
-      }
-    },
-
-    // TypeScript + Vue
-    "vtsls": {
-      "settings": {
-        "vtsls": {
-          "tsserver": {
-            "globalPlugins": [
-              {
-                "name": "@vue/typescript-plugin",
-                "location": "/home/bimbal/.local/share/zed/extensions/work/vue/node_modules/@vue/language-server",
-                "languages": ["vue.js"],
-                "configNamespace": "typescript",
-                "enableForWorkspaceTypeScriptVersions": true
-              }
-            ]
-          }
-        }
-      }
-    },
-    // Vue
-    "vue-language-server": {
-      "initialization_options": {
-        "vue": {
-          "hybridMode": true
-        }
-      }
-    },
-
-    // Linter & Formatter
-    "eslint": {
-      "settings": {
-        "rulesCustomizations": [
-          // Do not show in editor while still auto-fixing on save
-          { "rule": "style/*", "severity": "off", "fixable": true },
-          { "rule": "format/*", "severity": "off", "fixable": true },
-          { "rule": "*-indent", "severity": "off", "fixable": true },
-          { "rule": "*-spacing", "severity": "off", "fixable": true },
-          { "rule": "*-spaces", "severity": "off", "fixable": true },
-          { "rule": "*-order", "severity": "off", "fixable": true },
-          { "rule": "*-dangle", "severity": "off", "fixable": true },
-          { "rule": "*-newline", "severity": "off", "fixable": true },
-          { "rule": "*quotes", "severity": "off", "fixable": true },
-          { "rule": "*semi", "severity": "off", "fixable": true },
-          { "rule": "*semi", "severity": "off", "fixable": true },
-          // Vue
-          {
-            "rule": "vue/max-attributes-per-line",
-            "severity": "off",
-            "fixable": true
+            "enable": "always",
           },
-          // UnoCSS
-          { "rule": "unocss/order", "severity": "off", "fixable": true },
-          {
-            "rule": "unocss/order-attributify",
-            "severity": "off",
-            "fixable": true
-          }
-        ]
-      }
+        },
+      },
     },
-    "biome": {
-      "settings": {
-        "require_config_file": true
-      }
-    },
-
+    // ESLint
+    // "eslint": {
+    //   "settings": {
+    //     "rulesCustomizations": [
+    //       // Do not show in editor while still auto-fixing on save
+    //       { "rule": "style/*", "severity": "off", "fixable": true },
+    //       { "rule": "format/*", "severity": "off", "fixable": true },
+    //       { "rule": "*-indent", "severity": "off", "fixable": true },
+    //       { "rule": "*-spacing", "severity": "off", "fixable": true },
+    //       { "rule": "*-spaces", "severity": "off", "fixable": true },
+    //       { "rule": "*-order", "severity": "off", "fixable": true },
+    //       { "rule": "*-dangle", "severity": "off", "fixable": true },
+    //       { "rule": "*-newline", "severity": "off", "fixable": true },
+    //       { "rule": "*quotes", "severity": "off", "fixable": true },
+    //       { "rule": "*semi", "severity": "off", "fixable": true },
+    //       { "rule": "*semi", "severity": "off", "fixable": true },
+    //       // Vue
+    //       {
+    //         "rule": "vue/max-attributes-per-line",
+    //         "severity": "off",
+    //         "fixable": true
+    //       },
+    //       // UnoCSS
+    //       { "rule": "unocss/order", "severity": "off", "fixable": true },
+    //       {
+    //         "rule": "unocss/order-attributify",
+    //         "severity": "off",
+    //         "fixable": true
+    //       }
+    //     ]
+    //   }
+    // },
     // Ruby
     "ruby-lsp": {
       "initialization_options": {
         "enabledFeatures": {
-          "diagnostics": false
-        }
-      }
-    }
-  }
+          "diagnostics": false,
+        },
+      },
+    },
+  },
 }

@@ -6,27 +6,56 @@
 // To see the default key bindings run `zed: open default keymap`
 // from the command palette.
 [
-  //--------------------------------  📋️ Copy/Paste clipboard (require `use_system_clipboard = "on_yank"`) --------------------------------
+  //-------------------------------- Navigation --------------------------------
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "j": ["vim::Down", { "display_lines": true }],
+      "down": ["vim::Down", { "display_lines": true }],
+      "k": ["vim::Up", { "display_lines": true }],
+      "up": ["vim::Up", { "display_lines": true }],
+      "g j": "vim::Down",
+      "g down": "vim::Down",
+      "g k": "vim::Up",
+      "g up": "vim::Up",
+    },
+  },
+
+  //-------------------------------- 📋️ Copy/Paste clipboard --------------------------------
+  //------------------------ (require `use_system_clipboard = "on_yank"`) --------------------
   {
     "context": "Editor && !menu",
     "bindings": {
       "ctrl-c": "editor::Copy", // vim default: return to normal mode
       "ctrl-x": "editor::Cut", // vim default: decrement
-      "ctrl-v": "editor::Paste" // vim default: visual block mode
-    }
+      "ctrl-v": "editor::Paste", // vim default: visual block mode
+    },
   },
   {
     "context": "vim_mode == visual",
     "bindings": {
       "shift-s": "vim::PushAddSurrounds",
-      "ctrl-c": "vim::VisualYank"
+      "ctrl-c": "vim::VisualYank",
       // "ctrl-v": "vim::Paste" // Don't know why using this make deletions become normal yanks!?
-    }
+    },
   },
-  //-------------------------------- 🪟 Windows --------------------------------
+  //-------------------------------- 🤖 LSP  --------------------------------
   {
     "context": "VimControl && !menu",
     "bindings": {
+      "g shift-w": "project_symbols::Toggle",
+      "space l f": "editor::Format",
+    },
+  },
+  //-------------------------------- 🪟 Panes --------------------------------
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space -": "pane::SplitDown",
+      "space _": "pane::SplitRight",
+      "\\": "pane::SplitDown",
+      "|": "pane::SplitRight",
+
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
@@ -35,33 +64,90 @@
       "ctrl-shift-l": "workspace::SwapPaneRight",
       "ctrl-shift-k": "workspace::SwapPaneUp",
       "ctrl-shift-j": "workspace::SwapPaneDown",
-      "space -": "pane::SplitDown",
-      "space _": "pane::SplitRight",
-      "ctrl-b": "workspace::ToggleLeftDock"
-    }
+      "ctrl-alt-h": ["workspace::MoveItemToPaneInDirection", ["left"]],
+      "ctrl-alt-j": ["workspace::MoveItemToPaneInDirection", ["down"]],
+      "ctrl-alt-k": ["workspace::MoveItemToPaneInDirection", ["up"]],
+      "ctrl-alt-l": ["workspace::MoveItemToPaneInDirection", ["right"]],
+
+      "ctrl-b": "workspace::ToggleLeftDock",
+    },
   },
   {
-    "context": "Dock",
+    "context": "Workspace",
     "bindings": {
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-j": "workspace::ActivatePaneDown"
-    }
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
+  //-------------------------------- 🖊️ Tabs --------------------------------
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "t l": "pane::ActivateNextItem",
+      "t h": "pane::ActivatePreviousItem",
+      "t shift-l": "pane::ActivateLastItem",
+      "t [": "pane::SwapItemLeft",
+      "t ]": "pane::SwapItemRight",
+
+      "t ;": "pane::TogglePreviewTab",
+      "t '": "pane::TogglePinTab",
+
+      "t w": "tab_switcher::OpenInActivePane",
+      "t e": "tab_switcher::ToggleAll",
+      "ctrl-w o": "tab_switcher::Toggle",
+      "ctrl-w ctrl-o": "tab_switcher::Toggle",
+      "ctrl-w i": ["tab_switcher::Toggle", { "select_last": true }],
+      "ctrl-w ctrl-i": ["tab_switcher::Toggle", { "select_last": true }],
+    },
   },
   //-------------------------------- 📚️ Menu navigations --------------------------------
   {
     "bindings": {
       "ctrl-j": "menu::SelectNext",
-      "ctrl-k": "menu::SelectPrevious"
-    }
+      "ctrl-k": "menu::SelectPrevious",
+    },
   },
   {
     "context": "Editor && (showing_code_actions || showing_completions)",
     "bindings": {
       "ctrl-j": "editor::ContextMenuNext",
-      "ctrl-k": "editor::ContextMenuPrevious"
-    }
+      "ctrl-k": "editor::ContextMenuPrevious",
+    },
+  },
+  //-------------------------------- 🔍 Finder --------------------------------
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "ctrl-[": "menu::Cancel",
+    },
+  },
+  {
+    "context": "BufferSearchBar",
+    "bindings": {
+      "ctrl-[": "buffer_search::Dismiss",
+    },
+  },
+  {
+    "context": "ProjectSearchBar",
+    "bindings": {
+      "ctrl-[": "project_search::ToggleFocus",
+    },
+  },
+  {
+    "context": "ThreadsSidebar",
+    "use_key_equivalents": true,
+    "bindings": {
+      "ctrl-[": "menu::Cancel",
+    },
+  },
+  // Mimic AstroNvim
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space f w": "pane::DeploySearch",
+    },
   },
   //-------------------------------- 📂 File Explorer --------------------------------
   {
@@ -73,43 +159,42 @@
       "x": "project_panel::Cut",
       "p": "project_panel::Paste",
       "a": "project_panel::NewFile",
-      "shift-a": "project_panel::NewDirectory"
-    }
+      "shift-a": "project_panel::NewDirectory",
+    },
   },
   //-------------------------------- Others --------------------------------
   {
     "bindings": {
       "ctrl-q": "pane::CloseActiveItem",
       "ctrl-alt-s": "workspace::SaveWithoutFormat",
-      "ctrl-shift-w": "workspace::CloseWindow"
-    }
+      "alt-s": "workspace::SaveWithoutFormat",
+      "ctrl-shift-w": "workspace::CloseWindow",
+      "ctrl-alt-'": "multi_workspace::ToggleWorkspaceSidebar",
+    },
   },
   {
     "context": "Editor",
     "bindings": {
       "alt-j": "editor::MoveLineDown",
       "alt-k": "editor::MoveLineUp",
+      "alt-l": "editor::Indent",
+      "alt-h": "editor::Outdent",
+
       "alt-d": "vim::SelectNext",
       "shift-alt-k": "editor::AddSelectionAbove",
-      "shift-alt-j": "editor::AddSelectionBelow"
-    }
+      "shift-alt-j": "editor::AddSelectionBelow",
+    },
   },
   {
     "context": "VimControl && !menu",
     "bindings": {
-      "t l": "pane::ActivateNextItem",
-      "t h": "pane::ActivatePreviousItem",
-      "t [": "pane::SwapItemLeft",
-      "t ]": "pane::SwapItemRight",
       "space z": "workspace::ToggleZoom",
-      "ctrl-shift-[": "editor::Fold", // Currently, this doesn't work (hope it will work in the future tho)
-      "ctrl-shift-]": "editor::UnfoldLines" // Currently, this doesn't work (hope it will work in the future tho)
-    }
+
+      "ctrl-shift-[": "editor::Fold", // Do we really need this?
+      "ctrl-shift-]": "editor::UnfoldLines", // Do we really need this?
+
+      // UI/UX toggles
+      "space u w": "editor::ToggleSoftWrap",
+    },
   },
-  {
-    "context": "BufferSearchBar",
-    "bindings": {
-      "ctrl-[": "buffer_search::Dismiss" // Currently, this doesn't work (hope it will work in the future tho)
-    }
-  }
 ]

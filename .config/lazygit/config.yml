@@ -25,7 +25,9 @@ gui:
     searchingActiveBorderColor:
       - "#f9e2af"
 git:
-  pagers:
+  commit:
+    autoWrapWidth: 88
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --paging=never
+      command: delta --dark --paging=never
       useConfig: false

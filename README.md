@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> This repository is no longer maintained. I've moved on to a new home for my dotfiles!
+> 
+> 👉 Check out https://github.com/cuong-phoenix/dotfiles instead.
+
 # Dotfiles
 
 My personal **config files for Linux**.
@@ -72,31 +77,27 @@ Although I tried to calculate all possible failures could happen, you might stil
   - [`~/.config/bat/config`](./.config/bat/config): configs for: theme, italic text.
 - **jq**
 - **sysstat**
-- **neofetch**
-- **alacritty**
-  - [`~/.config/alacritty/alacritty.yml`](./.config/alacritty/alacritty.yml): configs for: theme, font, shortcuts, settings.
+- **kitty**
+  - [`~/.config/kitty`](./.config/kitty): configs for: theme, font, shortcuts, settings.
 - **tmux**
   - [`~/.tmux.conf`](./terminal/.tmux.conf): configs for: theme, shortcuts (bindings), settings,...
 - **neovim** _(get my configs [here](https://github.com/cuongvuong-phoenix/neovim-config))_
-- **sheldon**
-  - [`~/.config/sheldon/plugins.toml`](./.config/sheldon/plugins.toml)
 - **bash**
   - [`~/.bash_profile`](./shell/.bash_profile)
   - [`~/.bashrc`](./shell/.bashrc)
-- **zsh**
+- **zsh + sheldon**
   - [`~/.zprofile`](./shell/.zprofile)
   - [`~/.zshrc`](./shell/.zshrc)
   - [`~/.zshenv`](./shell/.zshenv)
   - [`~/.dir_colors`](./shell/.dir_colors)
+  - [`~/.config/sheldon/plugins.toml`](./.config/sheldon/plugins.toml)
+- **fish**
+  - [`~/.config/fish`](./.config/fish)
+- **zed**
+  - [`~/.config/zed`](./.config/zed)
 - **openssh**
   - Generate new SSH key using `Ed25519` algorithm.
   - Add newly created key to the `ssh-agent`.
 - **mise**
   - Configuration file [`~/.config/mise/config.toml`](./.config/mise/config.toml)
   - Install all development tools specified in the config file
-- **broot**
-  - [`~/.config/broot/launcher/bash/br`](./.config/broot/launcher/bash/br)
-  - [`~/.config/broot/conf.hjson`](./.config/broot/conf.hjson)
-  - [`~/.config/broot/verbs.hjson`](./.config/broot/verbs.hjson)
-- **ibus**
-  - Configs in [`~/.xprofile`](./others/.xprofile).
